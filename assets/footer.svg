@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 110" width="100%" height="110" fill="none">
+  <defs>
+    <linearGradient id="fBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.18"/>
+    </linearGradient>
+    <clipPath id="fClip">
+      <rect x="1" y="1" width="898" height="108" rx="14"/>
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes waveShift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-60px); }
+    }
+    @keyframes waveShiftRev {
+      0%, 100% { transform: translateX(-40px); }
+      50% { transform: translateX(20px); }
+    }
+    .w1 { animation: waveShift 7s ease-in-out infinite; }
+    .w2 { animation: waveShiftRev 9s ease-in-out infinite; }
+  </style>
+  <g clip-path="url(#fClip)">
+    <rect x="0" y="0" width="900" height="110" fill="url(#fBg)"/>
+    <path class="w1" d="M-40 65 Q 110 38, 260 65 T 560 65 T 860 65 T 1160 65 L 1160 120 L -40 120 Z" fill="url(#waveGrad1)"/>
+    <path class="w2" d="M-40 76 Q 130 52, 300 76 T 640 76 T 980 76 T 1200 76 L 1200 120 L -40 120 Z" fill="url(#waveGrad2)"/>
+    <text x="450" y="45" text-anchor="middle" fill="#e2e8f0" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="600">אם אפשר לחסוך 3 קליקים ביום עם 300 שורות קוד — ברור שנכתוב את זה</text>
+    <text x="450" y="72" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Built with care • RTL-first • Tzadikvtovlo</text>
+  </g>
+  <rect x="1" y="1" width="898" height="108" rx="14" stroke="#30363d" stroke-width="1.2"/>
+</svg>

@@ -1,115 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" width="100%" height="230" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 285" width="100%" height="285" fill="none">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b1020"/>
-      <stop offset="50%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#0d1526"/>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#09111f"/>
     </linearGradient>
-    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="35%" stop-color="#34d399"/>
-      <stop offset="70%" stop-color="#818cf8"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
+    <linearGradient id="aurora1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="aurora2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.14"/>
     </linearGradient>
     <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="50%" stop-color="#bae6fd"/>
-      <stop offset="100%" stop-color="#a7f3d0"/>
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#6ee7b7"/>
     </linearGradient>
-    <radialGradient id="glowLeft" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowRight" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#34d399" stop-opacity="0.18"/>
+    <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#34d399" stop-opacity="1"/>
       <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="0.8" stroke-opacity="0.55"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#334155" opacity="0.45"/>
     </pattern>
     <clipPath id="cardClip">
-      <rect x="1" y="1" width="898" height="228" rx="16"/>
+      <rect x="1" y="1" width="898" height="283" rx="18"/>
+    </clipPath>
+    <clipPath id="typeClip1">
+      <rect x="780" y="185" width="0" height="44">
+        <animate attributeName="x" values="780;120;120;780" keyTimes="0;0.14;0.29;0.33" dur="12s" repeatCount="indefinite"/>
+        <animate attributeName="width" values="0;660;660;0" keyTimes="0;0.14;0.29;0.33" dur="12s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+    <clipPath id="typeClip2">
+      <rect x="780" y="185" width="0" height="44">
+        <animate attributeName="x" values="780;780;120;120;780" keyTimes="0;0.34;0.48;0.62;0.66" dur="12s" repeatCount="indefinite"/>
+        <animate attributeName="width" values="0;0;660;660;0" keyTimes="0;0.34;0.48;0.62;0.66" dur="12s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+    <clipPath id="typeClip3">
+      <rect x="780" y="185" width="0" height="44">
+        <animate attributeName="x" values="780;780;120;120;780" keyTimes="0;0.67;0.81;0.95;1" dur="12s" repeatCount="indefinite"/>
+        <animate attributeName="width" values="0;0;660;660;0" keyTimes="0;0.67;0.81;0.95;1" dur="12s" repeatCount="indefinite"/>
+      </rect>
     </clipPath>
   </defs>
 
   <style>
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.7; }
-      50% { transform: translateY(-9px) translateX(5px); opacity: 1; }
-    }
-    @keyframes floatAlt {
-      0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.5; }
-      50% { transform: translateY(8px) translateX(-6px); opacity: 0.9; }
+    @keyframes floatA {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
     }
     @keyframes blink {
       0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
+      50%, 100% { opacity: 0.15; }
     }
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.45; }
-    }
-    @keyframes sweepBar {
-      0% { transform: translateX(-450px); }
-      100% { transform: translateX(900px); }
-    }
-    @keyframes slideUp {
-      0% { opacity: 0; transform: translateY(8px); }
-      100% { opacity: 1; transform: translateY(0px); }
-    }
-    .orb1 { animation: floatSlow 6s ease-in-out infinite; }
-    .orb2 { animation: floatAlt 7.5s ease-in-out infinite; }
-    .cursor { animation: blink 1.05s step-end infinite; }
-    .dotPulse { transform-origin: 836px 34px; animation: pulseDot 2.2s ease-in-out infinite; }
-    .barSweep { animation: sweepBar 4.5s linear infinite; }
-    .fadeIn { animation: slideUp 0.9s ease-out both; }
+    .floatA { animation: floatA 5s ease-in-out infinite; }
+    .blink { animation: blink 0.9s step-end infinite; }
   </style>
 
   <g clip-path="url(#cardClip)">
-    <rect x="0" y="0" width="900" height="230" fill="url(#bgGrad)"/>
-    <rect x="0" y="0" width="900" height="230" fill="url(#grid)"/>
+    <rect x="0" y="0" width="900" height="285" fill="url(#bg)"/>
+    <rect x="0" y="0" width="900" height="285" fill="url(#dots)"/>
 
-    <!-- Ambient animated glows -->
-    <circle class="orb1" cx="170" cy="115" r="150" fill="url(#glowLeft)"/>
-    <circle class="orb2" cx="730" cy="120" r="160" fill="url(#glowRight)"/>
-
-    <!-- Top animated accent stripe -->
-    <rect x="0" y="0" width="900" height="4" fill="#1e293b"/>
-    <rect class="barSweep" x="0" y="0" width="420" height="4" fill="url(#accentGrad)"/>
-
-    <!-- Floating subtle code sparks -->
-    <g class="orb1" opacity="0.65">
-      <text x="68" y="175" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" opacity="0.45">&lt;/&gt;</text>
-      <circle cx="815" cy="168" r="3" fill="#34d399" opacity="0.55"/>
-    </g>
-    <g class="orb2" opacity="0.65">
-      <text x="795" y="92" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" opacity="0.45">{ }</text>
-      <circle cx="115" cy="82" r="2.5" fill="#38bdf8" opacity="0.5"/>
+    <!-- Animated glowing waves across bottom -->
+    <g>
+      <path d="M-100 220 Q 80 165, 260 220 T 620 220 T 980 220 T 1340 220 L 1340 300 L -100 300 Z" fill="url(#aurora1)">
+        <animateTransform attributeName="transform" type="translate" values="0 0; -180 6; 0 0" dur="9s" repeatCount="indefinite"/>
+      </path>
+      <path d="M-160 238 Q 40 190, 240 238 T 640 238 T 1040 238 T 1440 238 L 1440 300 L -160 300 Z" fill="url(#aurora2)">
+        <animateTransform attributeName="transform" type="translate" values="-80 0; 90 -6; -80 0" dur="12s" repeatCount="indefinite"/>
+      </path>
     </g>
 
-    <!-- Terminal window dots (top-left) -->
-    <circle cx="30" cy="34" r="5.5" fill="#ef4444" opacity="0.85"/>
-    <circle cx="49" cy="34" r="5.5" fill="#f59e0b" opacity="0.85"/>
-    <circle cx="68" cy="34" r="5.5" fill="#10b981" opacity="0.85"/>
+    <!-- Animated top beam -->
+    <rect x="0" y="0" width="900" height="3.5" fill="#1e293b"/>
+    <rect x="-320" y="0" width="320" height="3.5" fill="url(#beam)">
+      <animate attributeName="x" values="-320;900" dur="4s" repeatCount="indefinite"/>
+    </rect>
 
-    <!-- Status pill (top-right) -->
-    <rect x="650" y="21" width="206" height="26" rx="13" fill="#162033" stroke="#283548" stroke-width="1"/>
-    <circle cx="836" cy="34" r="4" fill="#34d399"/>
-    <circle class="dotPulse" cx="836" cy="34" r="6.5" fill="#34d399" opacity="0.35"/>
-    <text x="822" y="38.5" text-anchor="end" fill="#cbd5e1" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600">חוסך קליקים מיותרים מאז 2024</text>
+    <!-- Animated circuit pulses on left and right -->
+    <path d="M 35 120 H 115 L 135 100 H 185" stroke="#1e293b" stroke-width="1.5"/>
+    <circle r="3.5" fill="#38bdf8">
+      <animateMotion path="M 35 120 H 115 L 135 100 H 185" dur="3.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" dur="3.4s" repeatCount="indefinite"/>
+    </circle>
 
-    <!-- Main title -->
-    <g class="fadeIn">
-      <text x="450" y="108" text-anchor="middle" fill="url(#titleGrad)" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="1.5">Tzadikvtovlo</text>
-      <text x="450" y="143" text-anchor="middle" fill="#e2e8f0" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="600">צדיק וטוב לו • כלי דסקטופ, תוספים, אוטומציה וקוד תורני</text>
+    <path d="M 865 120 H 785 L 765 100 H 715" stroke="#1e293b" stroke-width="1.5"/>
+    <circle r="3.5" fill="#34d399">
+      <animateMotion path="M 865 120 H 785 L 765 100 H 715" dur="3.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" dur="3.8s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Top window controls + live status badge -->
+    <circle cx="32" cy="30" r="5.5" fill="#ef4444" opacity="0.9"/>
+    <circle cx="51" cy="30" r="5.5" fill="#f59e0b" opacity="0.9"/>
+    <circle cx="70" cy="30" r="5.5" fill="#10b981" opacity="0.9"/>
+
+    <rect x="598" y="18" width="270" height="26" rx="13" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <circle cx="850" cy="31" r="4" fill="#34d399">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="836" y="35.5" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600">Windows • Chrome • Torah Tech</text>
+
+    <!-- Main Hero Heading -->
+    <g class="floatA">
+      <text x="450" y="108" text-anchor="middle" fill="url(#titleGrad)" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="50" font-weight="800" letter-spacing="1.5">Tzadikvtovlo</text>
     </g>
+    <text x="450" y="148" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" fill="#e2e8f0" font-family="'Segoe UI', Arial, sans-serif" font-size="21" font-weight="600">צדיק וטוב לו — כלי דסקטופ, תוספים, אוטומציה וקוד תורני</text>
 
-    <!-- Terminal command tagline with blinking cursor -->
-    <rect x="215" y="168" width="470" height="34" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
-    <text x="234" y="190" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">&gt;_</text>
-    <text x="260" y="190" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">make_life_easier --fast --rtl --zero-bloat</text>
-    <rect class="cursor" x="612" y="177" width="8" height="16" rx="1.5" fill="#38bdf8"/>
+    <!-- RTL Animated Typing Box -->
+    <rect x="105" y="182" width="690" height="48" rx="12" fill="#0b1222" fill-opacity="0.9" stroke="#263449" stroke-width="1.3"/>
+    <circle cx="132" cy="206" r="5" fill="#38bdf8" class="blink"/>
+    <text x="770" y="212" text-anchor="end" direction="rtl" unicode-bidi="plaintext" fill="#7dd3fc" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" clip-path="url(#typeClip1)">הופך משימות של 3 קליקים לפרויקט של 400 שורות קוד</text>
+    <text x="770" y="212" text-anchor="end" direction="rtl" unicode-bidi="plaintext" fill="#6ee7b7" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" clip-path="url(#typeClip2)">חיפוש קבצים בעברית, ווידג׳טים לחלונות ותוספי כרום מהירים</text>
+    <text x="770" y="212" text-anchor="end" direction="rtl" unicode-bidi="plaintext" fill="#c4b5fd" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" clip-path="url(#typeClip3)">"עובד על המחשב שלי" — נבדק אצלי גם בהוצאה בטוחה של דיסק און קי</text>
   </g>
 
-  <rect x="1" y="1" width="898" height="228" rx="16" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="1" y="1" width="898" height="283" rx="18" stroke="#30363d" stroke-width="1.5"/>
 </svg>
